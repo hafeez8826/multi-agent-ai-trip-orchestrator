@@ -13,14 +13,11 @@ import org.springframework.stereotype.Component;
 @Component
 public class ReviewAgent implements Agent<TripState, ReviewResult> {
 
-    private static final Logger log =
-            LoggerFactory.getLogger(ReviewAgent.class);
+    private static final Logger log = LoggerFactory.getLogger(ReviewAgent.class);
 
     private final ChatClient chatClient;
 
-    public ReviewAgent(
-            @Qualifier("reviewerChatClient") ChatClient chatClient
-    ) {
+    public ReviewAgent(@Qualifier("reviewerChatClient") ChatClient chatClient) {
         this.chatClient = chatClient;
     }
 
@@ -35,36 +32,34 @@ public class ReviewAgent implements Agent<TripState, ReviewResult> {
 
         long startTime = System.currentTimeMillis();
 
-        ReviewResult result = chatClient
-                .prompt()
-                .user(user -> user
-                        .text("""
-                            Review the following trip plan.
-
-                            Original request:
-                            {request}
-
-                            Research:
-                            {research}
-
-                            Budget:
-                            {budget}
-
-                            Itinerary:
-                            {itinerary}
-
-                            Verify:
-                            - The itinerary has the correct number of days.
-                            - The total cost is within budget.
-                            - The activities are practical.
-                            - The itinerary is consistent with the research.
-
-                            Return:
-                            - Whether the plan is valid
-                            - A concise summary
-                            - Any issues
-                            - Recommendations
-                            """)
+        ReviewResult result = chatClient.prompt()
+                .user(user -> user.text("""
+                                Review the following trip plan.
+                                
+                                Original request:
+                                {request}
+                                
+                                Research:
+                                {research}
+                                
+                                Budget:
+                                {budget}
+                                
+                                Itinerary:
+                                {itinerary}
+                                
+                                Verify:
+                                - The itinerary has the correct number of days.
+                                - The total cost is within budget.
+                                - The activities are practical.
+                                - The itinerary is consistent with the research.
+                                
+                                Return:
+                                - Whether the plan is valid
+                                - A concise summary
+                                - Any issues
+                                - Recommendations
+                                """)
                         .param("request", state.request())
                         .param("research", state.research())
                         .param("budget", state.budget())
@@ -72,15 +67,9 @@ public class ReviewAgent implements Agent<TripState, ReviewResult> {
                 .call()
                 .entity(ReviewResult.class);
 
-        long executionTime =
-                System.currentTimeMillis() - startTime;
+        long executionTime = System.currentTimeMillis() - startTime;
 
-        log.info(
-                "Agent completed: {}, executionTimeMs={}, result={}",
-                name(),
-                executionTime,
-                result
-        );
+        log.info("Agent completed: {}, executionTimeMs={}, result={}", name(), executionTime, result);
 
         return result;
     }

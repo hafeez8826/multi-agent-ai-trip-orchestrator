@@ -6,6 +6,4 @@ public record TripPlanningResponse(
         BudgetResult budget,
         ItineraryResult itinerary,
         ReviewResult review,
-        String status
-) {
-}
+        String status) {}

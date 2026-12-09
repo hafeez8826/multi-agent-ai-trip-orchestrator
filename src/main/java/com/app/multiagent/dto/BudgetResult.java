@@ -10,5 +10,4 @@ public record BudgetResult(
         BigDecimal activityCost,
         BigDecimal totalCost,
         boolean withinBudget,
-        List<String> recommendations) {
-}
+        List<String> recommendations) {}

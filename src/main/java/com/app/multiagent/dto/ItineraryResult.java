@@ -10,7 +10,6 @@ public record ItineraryResult(List<DayPlan> days) {
             String morning,
             String afternoon,
             String evening,
-            BigDecimal estimatedCost
-    ) {}
+            BigDecimal estimatedCost) {}
 
 }

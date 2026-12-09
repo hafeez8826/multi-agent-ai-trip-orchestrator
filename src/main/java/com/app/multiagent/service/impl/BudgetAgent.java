@@ -8,14 +8,11 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 
 @Component
-public class BudgetAgent
-        implements Agent<TripState, BudgetResult> {
+public class BudgetAgent implements Agent<TripState, BudgetResult> {
 
     private final ChatClient chatClient;
 
-    public BudgetAgent(
-            @Qualifier("budgetChatClient") ChatClient chatClient
-    ) {
+    public BudgetAgent(@Qualifier("budgetChatClient") ChatClient chatClient) {
         this.chatClient = chatClient;
     }
 
@@ -29,22 +26,17 @@ public class BudgetAgent
         return chatClient
                 .prompt()
                 .user("""
-                    User request:
-                    %s
-
-                    Research produced by the research agent:
-                    %s
-
-                    Estimate accommodation, transportation, food and
-                    activity costs.
-
-                    The total budget must not exceed %s.
-                    """
-                        .formatted(
-                                state.request(),
-                                state.research(),
-                                state.request().budget()
-                        ))
+                        User request:
+                        %s
+                        
+                        Research produced by the research agent:
+                        %s
+                        
+                        Estimate accommodation, transportation, food and
+                        activity costs.
+                        
+                        The total budget must not exceed %s.
+                        """.formatted(state.request(), state.research(), state.request().budget()))
                 .call()
                 .entity(BudgetResult.class);
     }

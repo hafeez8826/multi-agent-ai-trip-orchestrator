@@ -6,8 +6,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class MultiagentApplication {
 
-	public static void main(String[] args) {
-		SpringApplication.run(MultiagentApplication.class, args);
-	}
+    public static void main(String[] args) {
+        SpringApplication.run(MultiagentApplication.class, args);
+    }
 
 }

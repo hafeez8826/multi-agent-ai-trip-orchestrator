@@ -15,18 +15,13 @@ public class TripController {
 
     private final TripPlanningOrchestrator orchestrator;
 
-    public TripController(
-            TripPlanningOrchestrator orchestrator
-    ) {
+    public TripController(TripPlanningOrchestrator orchestrator) {
         this.orchestrator = orchestrator;
     }
 
     @PostMapping("/plan")
-    public ResponseEntity<TripPlanningResponse> plan(
-            @RequestBody TripRequest request
-    ) {
-        TripPlanningResponse response =
-                orchestrator.plan(request);
+    public ResponseEntity<TripPlanningResponse> plan(@RequestBody TripRequest request) {
+        TripPlanningResponse response = orchestrator.plan(request);
 
         return ResponseEntity.ok(response);
     }

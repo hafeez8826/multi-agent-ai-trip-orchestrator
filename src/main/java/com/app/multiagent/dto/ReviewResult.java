@@ -6,6 +6,4 @@ public record ReviewResult(
         boolean valid,
         String summary,
         List<String> issues,
-        List<String> recommendations
-) {
-}
+        List<String> recommendations) {}
